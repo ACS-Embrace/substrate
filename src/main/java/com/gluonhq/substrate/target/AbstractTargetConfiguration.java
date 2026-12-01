@@ -147,6 +147,13 @@ public abstract class AbstractTargetConfiguration implements TargetConfiguration
             compileRunner.addArg("-H:+ExitAfterRelocatableImageWrite");
         }
 
+        // GraalVM 25.6 and later need every JDK JNI library as its own archive with a .symbols manifest.
+        // When the JDK static libraries folder holds them, native-image is pointed at it.
+        Path javaStaticLibs = projectConfiguration.getJavaStaticLibsPath();
+        if (javaStaticLibs != null && Files.exists(javaStaticLibs.resolve("libjava.a.symbols"))) {
+            compileRunner.addArg("-H:CLibraryPath=" + javaStaticLibs);
+        }
+
         compileRunner.addArgs(getEnabledFeaturesArgs());
 
         compileRunner.addArg(createTempDirectoryArg());
