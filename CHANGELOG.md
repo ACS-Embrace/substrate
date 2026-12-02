@@ -5,6 +5,35 @@ What each published version of Embrace's Substrate contains. Versions are `major
 for a new feature they can take without changes, patch for fixes only. The `-embrace` marker keeps
 our versions apart from Gluon's, which are published under the same name (`com.gluonhq:substrate`).
 
+## 2.0.0-embrace
+
+Major version: apps must build with GraalVM 25.6 to use it. It no longer works with the Java 17
+GraalVM (22.1) or Gluon's GraalVM 23.
+
+**Based on** 1.0.0-embrace. No Gluon changes taken since.
+
+- **Toolchain:** built for GraalVM CE 25.6.5.1 (Java 25). Java versions with more than three parts,
+  such as 25.0.5.0.3, are accepted.
+- **Static SDKs:** the JDK static libraries default to `25.0.5.1-embrace-1.0.0` from
+  ACS-Embrace/jdk25u release `gvm-25.0.5.1-embrace-1.0.0`, and the JavaFX static SDK to
+  `24-embrace-1.0.0` from ACS-Embrace/jfx release `embrace-jfx-24-v1.0.0`, for Android and iOS.
+  The JDK URL can be overridden like the JavaFX one, with `-Djava.static.url` or `$JAVA_STATIC_URL`
+  (https only).
+- **Native image:** when the JDK library folder holds the per-library archives GraalVM 25.6 checks
+  (`libjava.a.symbols` is there), it is passed as `-H:CLibraryPath`, so the app's pom needs no
+  library path. Apps still add `-H:-CheckToolchain` and `-H:-ForeignAPISupport` to their
+  `nativeImageArgs`.
+- **Android:** type table generated on a device for GraalVM 25; isolates stay enabled with
+  `-Dsubstrate.android.isolates=true` (otherwise `-H:-SpawnIsolates` as before); the placeholder
+  font loader reports JNI 1.8, which GraalVM 25 requires of built-in libraries.
+- **iOS:** type tables for GraalVM 25 with the file list it asks for; the fallback stubs GraalVM now
+  defines itself are removed (`JVM_LoadLibrary`, `JVM_UnloadLibrary`, `JVM_IsSupportedJNIVersion`,
+  `fprintfSD`, `JVM_GetManagement`); SIGPIPE is ignored at launch.
+- **Tooling:** `embrace-experiment/graalvm25` holds the scripts and JDK patch used to bring up the
+  GraalVM 25 path (type table generation, static JDK build).
+- **Verified** on 2026-12-01 and 2026-12-02: an Android APK on a device, and the iOS app in the arm64
+  simulator and on an iPhone, all reaching login.
+
 ## 1.0.0-embrace
 
 First version under this scheme; it replaces the `0.1.x-SNAPSHOT` versions.
