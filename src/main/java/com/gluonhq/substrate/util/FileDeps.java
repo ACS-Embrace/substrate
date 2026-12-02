@@ -49,15 +49,18 @@ import static com.gluonhq.substrate.target.AndroidTargetConfiguration.ANDROID_ND
 
 public final class FileDeps {
     private static final String JAVA_STATIC_ZIP = "gvm-${version}/vmone-${target}.zip";
-    private static final String JAVA_STATIC_URL = "https://github.com/gluonhq/vmone/releases/download/";
+    /** Where the JDK static libraries are fetched from: Embrace's releases, tagged gvm-&lt;version&gt;. */
+    private static final String JAVA_STATIC_URL_DEFAULT = "https://github.com/ACS-Embrace/jdk25u/releases/download/";
+    private static final String JAVA_STATIC_URL_PROPERTY = "java.static.url";
+    private static final String JAVA_STATIC_URL_ENV = "JAVA_STATIC_URL";
     private static final String JAVAFX_STATIC_ZIP = "openjfx-${version}-${target}-static${variant}.zip";
 
     /**
-     * Where the JavaFX static SDK is fetched from. Defaults to Embrace's patched SDK; Gluon's own is
-     * https://download2.gluonhq.com/substrate/javafxstaticsdk/ and pairs with version "21-ea+11.3".
+     * Where the JavaFX static SDK is fetched from. Defaults to Embrace's SDK; Gluon's own is
+     * https://download2.gluonhq.com/substrate/javafxstaticsdk/.
      */
     private static final String JAVAFX_STATIC_URL_DEFAULT =
-            "https://github.com/ACS-Embrace/jfx/releases/download/embrace-jfx-21+12-v1.0.0/";
+            "https://github.com/ACS-Embrace/jfx/releases/download/embrace-jfx-24-v1.0.0/";
 
     /** System property, then environment variable, then the default above. */
     private static final String JAVAFX_STATIC_URL_PROPERTY = "javafx.static.url";
@@ -77,26 +80,35 @@ public final class FileDeps {
      * substituted source. Trust in the artifact comes from trusting this URL.
      */
     private static String javafxStaticUrl() {
-        String override = System.getProperty(JAVAFX_STATIC_URL_PROPERTY);
-        String from = "-D" + JAVAFX_STATIC_URL_PROPERTY;
+        return staticUrl("JavaFX static SDK", JAVAFX_STATIC_URL_PROPERTY, JAVAFX_STATIC_URL_ENV, JAVAFX_STATIC_URL_DEFAULT);
+    }
+
+    /** The JDK static libraries' base URL, overridable in the same way and with the same checks. */
+    private static String javaStaticUrl() {
+        return staticUrl("Java static libraries", JAVA_STATIC_URL_PROPERTY, JAVA_STATIC_URL_ENV, JAVA_STATIC_URL_DEFAULT);
+    }
+
+    private static String staticUrl(String what, String property, String env, String defaultUrl) {
+        String override = System.getProperty(property);
+        String from = "-D" + property;
         if (override == null || override.isBlank()) {
-            override = System.getenv(JAVAFX_STATIC_URL_ENV);
-            from = "$" + JAVAFX_STATIC_URL_ENV;
+            override = System.getenv(env);
+            from = "$" + env;
         }
         if (override == null || override.isBlank()) {
-            return JAVAFX_STATIC_URL_DEFAULT;
+            return defaultUrl;
         }
         override = override.trim();
         if (!override.startsWith("https://")) {
-            throw new IllegalArgumentException("Refusing a non-https JavaFX static SDK URL from "
+            throw new IllegalArgumentException("Refusing a non-https " + what + " URL from "
                     + from + ": " + override
                     + "\nThis fetches code that is linked into the application, so https is required.");
         }
         if (!override.endsWith("/")) {
             override = override + "/";
         }
-        Logger.logInfo("JavaFX static SDK URL OVERRIDDEN via " + from + ": " + override
-                + " (default is " + JAVAFX_STATIC_URL_DEFAULT + ")");
+        Logger.logInfo(what + " URL OVERRIDDEN via " + from + ": " + override
+                + " (default is " + defaultUrl + ")");
         return override;
     }
 
@@ -409,7 +421,7 @@ public final class FileDeps {
         String javaZip = Strings.substitute(JAVA_STATIC_ZIP, Map.of(
             "version", configuration.getJavaStaticSdkVersion(),
             "target", target));
-        FileOps.downloadAndUnzip(JAVA_STATIC_URL + javaZip,
+        FileOps.downloadAndUnzip(javaStaticUrl() + javaZip,
                 Constants.USER_SUBSTRATE_PATH,
                 javaZip,
                 "javaStaticSdk",

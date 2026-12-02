@@ -134,23 +134,24 @@ public class Constants {
     public static final String PROFILE_LINUX_AARCH64 = "linux-aarch64";
     public static final String PROFILE_WEB = "web";
 
-    // Take the JDK side of Gluon's reverted upgrade, but keep JavaFX on the 21 line: the newer
-    // JavaFX carries an idle render regression, and 21-ea+11.3 is current Gluon master's own pin.
-    // The JavaFX constant below is Embrace's patched build OF that same 21-ea+11.3, so this pairing
-    // takes the JDK upgrade without taking the regression with it.
-    public static final String DEFAULT_JAVA_STATIC_SDK_VERSION = "24-2.1";
     /**
-     * Embrace's patched JavaFX static SDK. Derived from Gluon's "21-ea+11.3", which is pristine upstream
-     * JavaFX 21+12, plus two CSS performance patches. Published from ACS-Embrace/jfx, release
-     * embrace-jfx-21+12-v1.0.0, which also carries the measurements behind them.
+     * Embrace's JDK static libraries for GraalVM 25.6.5.1: JDK 25.0.5.1 (jdk25u tag jdk-25.0.5.1-ga) with
+     * OpenJDK Mobile's build support, from ACS-Embrace/jdk25u branch experiment/jdk25.0.5.1-mobile.
+     * Besides libvmone.a the folder holds each JDK JNI library as its own archive with a .symbols
+     * manifest, which GraalVM 25.6 checks. Published as release gvm-&lt;this version&gt; (see
+     * FileDeps.JAVA_STATIC_URL_DEFAULT). Gluon's own was "24-2.1" from github.com/gluonhq/vmone.
+     */
+    public static final String DEFAULT_JAVA_STATIC_SDK_VERSION = "25.0.5.1-embrace-1.0.0";
+    /**
+     * Embrace's JavaFX static SDK: upstream JavaFX 24-ga with Gluon's static-build changes and Embrace's
+     * StyleManager.RefList fix, from ACS-Embrace/jfx branch experiment/jfx24ga-static. Published as
+     * release embrace-jfx-24-v1.0.0 (see FileDeps.JAVAFX_STATIC_URL_DEFAULT). The JavaFX 21 SDK it
+     * replaces was "21-ea-11.3-embrace-1.0.0" from release embrace-jfx-21+12-v1.0.0.
      *
      * Contains no '+': the version becomes part of a download filename and a URL path, and nothing here
      * should depend on that character surviving either.
-     *
-     * To build against Gluon's unpatched SDK instead, set this back to "21-ea+11.3" - the download URL
-     * also needs pointing back at Gluon (see FileDeps.JAVAFX_STATIC_URL_DEFAULT).
      */
-    public static final String DEFAULT_JAVAFX_STATIC_SDK_VERSION  = "21-ea-11.3-embrace-1.0.0";
+    public static final String DEFAULT_JAVAFX_STATIC_SDK_VERSION  = "24-embrace-1.0.0";
     public static final String DEFAULT_JAVAFX_JS_SDK_VERSION  = "18-internal+0-2021-09-02-165800";
     /**
      * Minimum iOS version the app declares and is compiled against.
