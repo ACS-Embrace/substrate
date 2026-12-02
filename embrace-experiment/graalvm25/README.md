@@ -1,6 +1,9 @@
-# Experiment tooling: stock GraalVM 25 on mobile
+# Record: bringing up stock GraalVM 25 on mobile
 
-Local experiment only. Not for release, not published to S3. Branch `experiment/graalvm25`.
+A record of how the GraalVM 25 path was first brought up (November 2026, on GraalVM 25.0.5). It is not
+the current build. Substrate 2.0.0-embrace (CHANGELOG.md) uses GraalVM 25.6.5.1 with the static SDKs
+from ACS-Embrace/jdk25u branch `embrace/25.0.5.1-mobile` (its `mobile-build/` scripts) and
+ACS-Embrace/jfx branch `embrace/jfx24-static`, both for Android and iOS.
 
 This folder holds the scripts and the JDK patch that produced a working Android build of Embrace 1.4.6 on
 stock GraalVM Community 25.0.5 (2026-11-16), so the same can be attempted for iOS on a Mac. The Android
