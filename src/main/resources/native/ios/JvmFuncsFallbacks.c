@@ -388,10 +388,7 @@ JNIEXPORT jobject JNICALL JVM_GetInheritedAccessControlContext(JNIEnv *env) {
     return NULL;
 }
 
-JNIEXPORT void JNICALL JVM_GetManagement() {
-    fprintf(stderr, "JVM_GetManagement called:  Unimplemented\n");
-    abort();
-}
+// experiment/graalvm25: JVM_GetManagement is defined by GraalVM 25.6's own JvmFuncs.c (in libvmone).
 
 JNIEXPORT jobject JNICALL JVM_GetMethodIxArgsSize(JNIEnv *env) {
     (*env)->FatalError(env, "JVM_GetMethodIxArgsSize called:  Unimplemented");
@@ -598,10 +595,7 @@ JNIEXPORT jobject JNICALL JVM_IsSameClassPackage(JNIEnv *env) {
     return NULL;
 }
 
-JNIEXPORT void JNICALL JVM_IsSupportedJNIVersion() {
-    fprintf(stderr, "JVM_IsSupportedJNIVersion called:  Unimplemented\n");
-    abort();
-}
+// experiment/graalvm25: JVM_IsSupportedJNIVersion is defined by GraalVM 25's own JvmFuncs.c (in libvmone).
 
 JNIEXPORT jobject JNICALL JVM_IsThreadAlive(JNIEnv *env) {
     (*env)->FatalError(env, "JVM_IsThreadAlive called:  Unimplemented");
@@ -618,10 +612,7 @@ JNIEXPORT jobject JNICALL JVM_LatestUserDefinedLoader(JNIEnv *env) {
     return NULL;
 }
 
-JNIEXPORT void JNICALL JVM_LoadLibrary() {
-    fprintf(stderr, "JVM_LoadLibrary called:  Unimplemented\n");
-    abort();
-}
+// experiment/graalvm25: JVM_LoadLibrary is defined by GraalVM 25's own JvmFuncs.c (in libvmone).
 
 JNIEXPORT void JNICALL JVM_MaxMemory() {
     fprintf(stderr, "JVM_MaxMemory called:  Unimplemented\n");
@@ -773,10 +764,7 @@ JNIEXPORT void JNICALL JVM_TotalMemory() {
     abort();
 }
 
-JNIEXPORT void JNICALL JVM_UnloadLibrary() {
-    fprintf(stderr, "JVM_UnloadLibrary called:  Unimplemented\n");
-    abort();
-}
+// experiment/graalvm25: JVM_UnloadLibrary is defined by GraalVM 25's own JvmFuncs.c (in libvmone).
 
 JNIEXPORT jobject JNICALL JVM_WaitForReferencePendingList(JNIEnv *env) {
     (*env)->FatalError(env, "JVM_WaitForReferencePendingList called:  Unimplemented");

@@ -70,10 +70,12 @@ public class IosTargetConfiguration extends DarwinTargetConfiguration {
             "ARKit", "AVKit", "SceneKit", "StoreKit", "ModelIO", "WebKit"
     );
 
+    // experiment/graalvm25: the set GraalVM 25 asks for on iOS (generated in the arm64 simulator,
+    // see embrace-experiment/graalvm25/gen-ios-cap.sh).
     private static final String[] capFiles = {"AArch64LibCHelperDirectives.cap",
-            "AMD64LibCHelperDirectives.cap", "BuiltinDirectives.cap",
-            "JNIHeaderDirectives.cap", "JNIHeaderDirectivesJDK22OrLater.cap", "LibFFIHeaderDirectives.cap",
-            "LLVMDirectives.cap", "PosixDirectives.cap", "RISCV64LibCHelperDirectives.cap"};
+            "AMD64LibCHelperDirectives.cap", "BuiltinDirectives.cap", "DarwinDirectives.cap",
+            "JNIHeaderDirectives.cap", "LocaleDirectives.cap",
+            "PosixDirectives.cap", "RISCV64LibCHelperDirectives.cap"};
     private static final String capLocation= "/native/ios/cap/";
 
     public IosTargetConfiguration(ProcessPaths paths, InternalProjectConfiguration configuration ) {

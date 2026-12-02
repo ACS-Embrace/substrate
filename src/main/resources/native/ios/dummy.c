@@ -99,7 +99,7 @@ int checkCPUFeatures(uint8_t *buildtimeFeaturesPtr) {
    return 0;
 }
 void checkCPUFeaturesOrExit(uint8_t *buildtimeFeaturesPtr, const char *errorMessage) {}
-void fprintfSD() {}
+// experiment/graalvm25: fprintfSD is defined by GraalVM 25's libchelper varargs_helper.c (in libvmone).
 
 // dummy symbols for JDK17+
 void Java_java_net_AbstractPlainDatagramSocketImpl_isReusePortAvailable0() {}
