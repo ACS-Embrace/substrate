@@ -31,11 +31,11 @@ GraalVM (22.1) or Gluon's GraalVM 23.
   `fprintfSD`, `JVM_GetManagement`); SIGPIPE is ignored at launch.
 - **Tooling:** `embrace-experiment/graalvm25` holds the scripts and JDK patch used to bring up the
   GraalVM 25 path (type table generation, static JDK build).
-- **Desktop targets not covered:** the static SDK releases hold only  and
-  , so Linux, macOS and Windows native builds have no JDK static libraries to download.
+- **Desktop targets not covered:** the static SDK releases hold only `android-aarch64` and
+  `ios-arm64`, so Linux, macOS and Windows native builds have no JDK static libraries to download.
   Substrate's own HelloWorld, HelloFX, HelloFXML and HelloGluon sample tests fail for that reason
-  (and the JavaFX samples do not compile against JavaFX 24 on JDK 17); the other 123 tests pass with
-   set to GraalVM 25.6.5.1.
+  (and the JavaFX samples do not compile against JavaFX 24 on JDK 17); the other 118 pass (5 skipped) with
+  `GRAALVM_HOME` set to GraalVM 25.6.5.1.
 - **Verified** on 2026-12-01 and 2026-12-02: an Android APK on a device, and the iOS app in the arm64
   simulator and on an iPhone, all reaching login.
 
